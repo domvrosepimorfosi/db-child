@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <title>Στο παιδί μου – Debate για την αλήθεια στα παιδιά</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --bg: #f4f1fb;
+      --card-bg: #ffffff;
+      --accent: #7b1fa2;
+      --accent-soft: #ede7f6;
+      --border: #d5c9e8;
+      --text-main: #2e2440;
+      --text-muted: #7a718a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+      background: radial-gradient(circle at top, #fdfbff 0, #ece7f7 45%, #e0d8f4 100%);
+      color: var(--text-main);
+    }
+
+    header {
+      max-width: 900px;
+      margin: 1.2rem auto 0.4rem;
+      padding: 0 0.8rem;
+    }
+
+    .header-inner {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(60, 35, 90, 0.15);
+      padding: 0.9rem 1rem 0.8rem;
+      border: 1px solid rgba(213, 201, 232, 0.9);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .site-logo {
+      height: 56px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .step-indicator {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #d3c6ee;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .step-dot.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto 1.2rem;
+      padding: 0 0.8rem 0.2rem;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 18px;
+      padding: 0.9rem 1rem 0.95rem;
+      margin: 0.7rem 0;
+      box-shadow: 0 10px 25px rgba(60, 35, 90, 0.12);
+      border: 1px solid rgba(213, 201, 232, 0.9);
+    }
+
+    .step {
+      display: none;
+      animation: fadeInUp 0.25s ease-out;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    h3 {
+      margin-top: 0.6rem;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+      margin: 0.2rem 0 0.6rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1rem;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: var(--accent);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 4px 10px rgba(123, 31, 162, 0.2);
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    }
+
+    button.secondary {
+      background: #e0e0e0;
+      color: #333333;
+      box-shadow: none;
+    }
+
+    button.small {
+      padding: 0.3rem 0.8rem;
+      font-size: 0.85rem;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(123, 31, 162, 0.25);
+    }
+
+    button.secondary:hover {
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin: 0.2rem 0 0.45rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+      text-align: justify;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(123, 31, 162, 0.12);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.4rem;
+    }
+
+    .poem-block {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.6rem 0.7rem;
+      background: #fafafa;
+      font-size: 0.95rem;
+    }
+
+    .poem-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .poem-block pre {
+      margin: 0.4rem 0 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    .arg-columns {
+      margin-top: 0.5rem;
+    }
+
+    .arg-column h3 {
+      margin-bottom: 0.1rem;
+    }
+
+    .arg-card {
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 0.5rem 0.6rem;
+      margin-top: 0.4rem;
+      background: #fafafa;
+    }
+
+    .arg-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      color: var(--text-muted);
+    }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .rubric-table th,
+    .rubric-table td {
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.5rem;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .rubric-table th {
+      background: #f3ecff;
+    }
+
+    .rubric-table td select {
+      margin: 0;
+    }
+
+    .rubric-progress {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      margin: 0.4rem 0;
+      height: 14px;
+      border-radius: 999px;
+      background: #eeeaf5;
+      overflow: hidden;
+    }
+
+    #round-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7b1fa2, #ba68c8);
+      transition: width 0.2s ease-out;
+      min-width: 0;
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 0 auto 1rem;
+      padding: 0.6rem 0.8rem 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .no-print {
+      /* Κρύβεται στην εκτύπωση μέσω @media print */
+    }
+
+    #print-summary {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    #print-summary h1 {
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    #print-summary h2 {
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      margin-bottom: 0.3rem;
+      color: #333333;
+    }
+
+    #print-summary p,
+    #print-summary li {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      text-align: justify;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      header,
+      main,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #print-summary {
+        display: block !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        padding: 0.8rem 0.7rem;
+      }
+
+      .title-row {
+        align-items: flex-start;
+      }
+
+      .site-logo {
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <img src="greek logo.png" alt="Λογότυπο ελληνικού μαθήματος" class="site-logo">
+        <div>
+          <h1>Στο παιδί μου</h1>
+          <p class="subtitle">
+            Ο Μανόλης Αναγνωστάκης σε διάλογο με «Τον Μικρό Καπνοδοχοκαθαριστή» του William Blake
+          </p>
+        </div>
+      </div>
+      <p class="muted">
+        Δομημένη δραστηριότητα ανάγνωσης & debate για το αν και πώς λέμε την αλήθεια στα παιδιά.
+      </p>
+      <div class="step-indicator" id="stepIndicator"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Προ-βήμα – Στίχοι Σαββόπουλου -->
+    <section class="card step active">
+      <h2>Τροφή για σκέψη με αφορμή ένα τραγούδι</h2>
+      <p class="muted">
+        Διαβάζουμε (ή ακούμε) τους στίχους του Διονύση Σαββόπουλου από το τραγούδι
+        <em>«Τι έπαιξα στο Λαύριο»</em> και σκεφτόμαστε τι λένε για τη σχέση μας με τα παιδιά:
+      </p>
+      <div class="poem-block">
+        <pre>Πώς να κρυφτείς απ’ τα παιδιά;
+Έτσι κι αλλιώς τα ξέρουν όλα.
+Και μας κοιτάζουν με μάτια σαν κι αυτά
+όταν ξυπνούν στις δύο η ώρα.</pre>
+      </div>
+      <h3>Γρήγορη δραστηριότητα εκκίνησης</h3>
+      <ul>
+        <li>Κάθε μαθητής/τρια παίρνει ένα μικρό κομμάτι χαρτί.</li>
+        <li>
+          Σκέψου για λίγα δευτερόλεπτα τους στίχους και γράψε
+          <strong>μία λέξη ή μία πολύ μικρή φράση</strong> που σου έρχεται στο μυαλό
+          (π.χ. «ενοχές», «αλήθεια», «φόβος», «εμπιστοσύνη», «διπλή ζωή» κτλ.).
+        </li>
+        <li>
+          Τα χαρτάκια μένουν ανώνυμα  και μπορούν είτε να κολληθούν στον πίνακα είτε
+          σε ένα μεγάλο χαρτί, ώστε να δούμε συνολικά τον «χάρτη» των πρώτων σκέψεων της τάξης.
+        </li>
+      </ul>
+      <p class="muted">
+      
+      </p>
+
+      <div class="btn-row no-print">
+        <span></span>
+        <button class="secondary" type="button" data-next>Επόμενο ⟶</button>
+      </div>
+    </section>
+
+    <!-- Βήμα 1 – Πλαίσιο & στόχοι της δραστηριότητας -->
+    <section class="card step">
+      <h2>Βήμα 1 – Πλαίσιο & στόχοι της δραστηριότητας</h2>
+      <p>
+        Στο σενάριο αυτό δουλεύουμε με δύο κείμενα:
+        το ποίημα <strong>«Στο παιδί μου»</strong> του Μανόλη Αναγνωστάκη
+        και τη διασκευασμένη απόδοση του ποιήματος
+        <strong>«Ο Μικρός Καπνοδοχοκαθαριστής»</strong> του William Blake.
+      </p>
+      <p>
+        Κεντρικό ερώτημα για συζήτηση και debate:
+        <strong>«Πρέπει να λέμε στα παιδιά όλη την αλήθεια ή κάποιες φορές
+        τα “παραμύθια” προστατεύουν;»</strong>
+      </p>
+      <h3>Στόχοι για τους/τις μαθητές/τριες</h3>
+      <ul>
+        <li>Να κατανοήσουν το περιεχόμενο και το ύφος των δύο ποιημάτων.</li>
+        <li>Να εντοπίσουν ομοιότητες και διαφορές στον τρόπο που παρουσιάζεται η παιδική ηλικία.</li>
+        <li>Να διατυπώσουν τεκμηριωμένα επιχειρήματα υπέρ διαφορετικών στάσεων απέναντι στην αλήθεια.</li>
+        <li>Να εξασκηθούν σε πολιτισμένο διάλογο & δομημένο αντίλογο (debate).</li>
+      </ul>
+
+      <div class="btn-row no-print">
+        <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+        <button class="secondary" type="button" data-next>Επόμενο ⟶</button>
+      </div>
+    </section>
+
+    <!-- Βήμα 2 – Ποίημα 1: Στο παιδί μου -->
+    <section class="card step">
+      <h2>Βήμα 2 – Ποίημα 1: «Στο παιδί μου» (Μανόλης Αναγνωστάκης)</h2>
+      <div class="grid-2">
+        <div class="poem-block">
+          <div class="poem-meta">Μανόλης Αναγνωστάκης – «Στο παιδί μου»</div>
+          <pre>Στο παιδί μου δεν άρεσαν ποτέ τα παραμύθια
+
+Και του μιλούσανε για Δράκους και για το πιστό σκυλί
+Για τα ταξίδια της Πεντάμορφης και για τον άγριο λύκο
+
+Μα στο παιδί μου δεν άρεσαν ποτέ τα παραμύθια
+
+Τώρα, τα βράδια, κάθομαι και του μιλώ
+Λέω το σκύλο σκύλο, το λύκο λύκο, το σκοτάδι σκοτάδι,
+Του δείχνω με το χέρι τους κακούς, του μαθαίνω
+Oνόματα σαν προσευχές, του τραγουδώ τους νεκρούς μας.
+
+Α, φτάνει πια! Πρέπει να λέμε την αλήθεια στα παιδιά.</pre>
+        </div>
+        <div>
+          <h3>Κατανόηση & πρώτες εντυπώσεις</h3>
+          <ul>
+            <li>
+              Πώς αλλάζει η στάση του/της ομιλητή/τριας από την αρχή μέχρι το τέλος;
+              Τι αποφασίζει «τώρα, τα βράδια»;
+            </li>
+            <li>
+              Σε ποια ιστορικά/κοινωνικά συμφραζόμενα μπορεί να αναφέρεται
+              ο στίχος «του τραγουδώ τους νεκρούς μας»;
+            </li>
+            <li>
+              Πόσο κατηγορηματική είναι η τελευταία φράση
+              «Πρέπει να λέμε την αλήθεια στα παιδιά»; Συμφωνείς; Γιατί;
+            </li>
+          </ul>
+          <p class="muted">
+            Οι απαντήσεις μπορούν να σημειωθούν σε χαρτί ή ψηφιακά και
+            να αξιοποιηθούν αργότερα στο debate.
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+        <button class="secondary" type="button" data-next>Επόμενο ⟶</button>
+      </div>
+    </section>
+
+    <!-- Βήμα 3 – Ποίημα 2: Ο Μικρός Καπνοδοχοκαθαριστής -->
+    <section class="card step">
+      <h2>Βήμα 3 – Ποίημα 2: «Ο Μικρός Καπνοδοχοκαθαριστής» (William Blake)</h2>
+      <div class="grid-2">
+        <div class="poem-block">
+          <div class="poem-meta">
+            William Blake – «The Chimney Sweeper» (απόδοση: Παναγιώτης Δόμβρος, 2014)
+          </div>
+          <pre>Ο Μικρός Καπνοδοχοκαθαριστής
+
+Σαν πέθαν' η μανούλα μου, ήμουν πολύ μικρός,
+κι ο κύρης μου μ' επούλησε, που ακόμη η φωνή μου
+ίσα που 'βγαζε «σνιφ! σνιφ! σνιφ! σνιφ!»
+Τις καμινάδες σας σκουπίζω και στην κάπνα μέσα κοιμάμαι.
+
+Να κι ο μικρός ο Τομ Ντέικρ, που έκλαιγε σαν του ξυρίσαν
+το κεφάλι, μ' μπούκλες σαν πλάτη αρνιού,
+μα του 'πα: «Σώπα, Τομ! Μη σε νοιάζει, γιατί τώρα που 'ναι γυμνό,
+ξέρεις πως η κάπνα τα λευκά μαλλιά σου δεν λερώνει.»
+
+Κι αυτός σώπασε. Και κείνη τη νύχτα,
+καθώς ο Τομ κοιμόταν, είδε τι όνειρο!
+Χιλιάδες καπνοδοχοκαθαριστές, Ντικ, Τζο, Νεντ και Τζακ,
+να 'ναι όλοι κλειδωμένοι μες σε μαύρα φέρετρα.
+
+Μα να 'σου κι ένας Άγγελος με κλειδί λαμπρό,
+που άνοιξε τα φέρετρα και τους λευτέρωσε·
+Κι έτρεχαν κάτω σ' πράσινο κάμπο, πηδώντας, γελώντας,
+και πλένονταν στο ποτάμι κι έλαμπαν μες στον Ήλιο.
+
+Τότε γυμνοί και λευκοί, αφήνοντας πίσω τους σάκους,
+σηκώνονται πάνω στα σύννεφα, παίζουν με τον αέρα.
+Κι ο Άγγελος είπε στον Τομ, αν είναι παιδί φρόνιμο,
+θα 'χει τον Θεό πατέρα του &amp; ποτέ χαρά δεν θα στερηθεί.
+
+Κι έτσι ο Τομ ξύπνησε· κι εμείς μες στο σκοτάδι
+σηκωθήκαμε, πήραμε σάκους και βούρτσες για δουλειά.
+Κι ας είχε το πρωί παγωνιά, ο Τομ ήταν χαρούμενος &amp; ζεστός·
+Γιατί αν όλοι κάνουν το χρέος τους, δεν έχουν να φοβηθούν κακό.</pre>
+        </div>
+        <div>
+          <h3>Κατανόηση & γέφυρα με το ποίημα του Αναγνωστάκη</h3>
+          <ul>
+            <li>
+              Πόσο σκληρή είναι η «πραγματικότητα» που ζουν τα παιδιά-καπνοδοχοκαθαριστές;
+              Ποια στοιχεία δείχνουν την εκμετάλλευση;
+            </li>
+            <li>
+              Τι ρόλο παίζει το όνειρο και ο Άγγελος; Προσφέρει παρηγοριά ή κρύβει την αλήθεια;
+            </li>
+            <li>
+              Πώς θα σχολίαζε ο/η ομιλητής/τρια του «Στο παιδί μου» αυτό το ποίημα;
+              Θα έλεγε πως εδώ «κρύβουμε» την αλήθεια ή πως δίνουμε ελπίδα;
+            </li>
+          </ul>
+          <p class="muted">
+            Σημειώστε 2–3 ιδέες που θα μπορούσαν να χρησιμοποιηθούν αργότερα ως επιχειρήματα
+            υπέρ της «ωμής αλήθειας» ή υπέρ των «παρηγορητικών ιστοριών».
+          </p>
+        </div>
+      </div>
+
+      <div class="btn-row no-print">
+        <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+        <button class="secondary" type="button" data-next>Επόμενο ⟶</button>
+      </div>
+    </section>
+
+    <!-- Βήμα 4 – Προετοιμασία debate: τράπεζα επιχειρημάτων -->
+    <section class="card step">
+      <h2>Βήμα 4 – Προετοιμασία debate: Τράπεζα επιχειρημάτων</h2>
+      <p>
+        Χωρίζουμε την τάξη σε δύο ομάδες. Η κάθε ομάδα ετοιμάζει επιχειρήματα,
+        χρησιμοποιώντας στίχους, εικόνες και ιδέες από τα δύο ποιήματα αλλά και
+        από τη σημερινή πραγματικότητα.
+      </p>
+
+      <div class="grid-2 arg-columns">
+        <div class="arg-column">
+          <h3>Πλευρά Α – Αλήθεια χωρίς παραμύθια</h3>
+          <p class="muted">
+            Υποστηρίζει ότι πρέπει να λέμε στα παιδιά την αλήθεια, όσο σκληρή κι αν είναι.
+          </p>
+          <div id="truth-arguments"></div>
+          <button class="small no-print" type="button" onclick="addArgumentCardPoem('truth')">
+            ➕ Προσθήκη επιχειρήματος
+          </button>
+        </div>
+        <div class="arg-column">
+          <h3>Πλευρά Β – Προστατευτικές ιστορίες / παραμύθια</h3>
+          <p class="muted">
+            Υποστηρίζει ότι σε κάποιες στιγμές τα παιδιά χρειάζονται ελπίδα, φίλτρα και
+            ιστορίες που τα προστατεύουν από την ωμή πραγματικότητα.
+          </p>
+          <div id="story-arguments"></div>
+          <button class="small no-print" type="button" onclick="addArgumentCardPoem('story')">
+            ➕ Προσθήκη επιχειρήματος
+          </button>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top:0.8rem;">
+        Προτείνεται κάθε ομάδα να διαλέξει 3–5 πιο δυνατά επιχειρήματα για την κεντρική φάση του debate.
+      </p>
+
+      <!-- Εκτύπωση τράπεζας επιχειρημάτων -->
+      <button class="small no-print" type="button" onclick="printArgumentsPoems()">
+        🖨️ Αποθήκευση / Εκτύπωση επιχειρημάτων σε PDF
+      </button>
+
+      <div class="btn-row no-print">
+        <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+        <button class="secondary" type="button" data-next>Επόμενο ⟶</button>
+      </div>
+    </section>
+
+    <!-- Βήμα 5 – Αξιολόγηση & τελικό συμπέρασμα -->
+    <section class="card step">
+      <h2>Βήμα 5 – Αξιολόγηση γύρου & τελικό συμπέρασμα</h2>
+      <p>
+        Μια μικρή ομάδα αναλαμβάνει ρόλο <strong>κριτών/παρατηρητών</strong> και συμπληρώνει
+        τη rubric, ενώ στο τέλος όλη η τάξη συνδιαμορφώνει το συλλογικό συμπέρασμα.
+      </p>
+
+      <h3>Rubric αξιολόγησης debate</h3>
+      <p class="muted">
+        Κλίμακα 1–4 (1 = χρειάζεται βελτίωση, 4 = άριστα). Αν κάποιο κριτήριο δεν χρησιμοποιείται, αφήνεται κενό.
+      </p>
+
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Κριτήριο</th>
+            <th>Πλευρά Α – Αλήθεια</th>
+            <th>Πλευρά Β – Ιστορίες</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Σαφήνεια και οργάνωση λόγου</td>
+            <td>
+              <select id="rubric-truth-1" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+            <td>
+              <select id="rubric-story-1" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>Χρήση των δύο ποιημάτων ως τεκμηρίωση</td>
+            <td>
+              <select id="rubric-truth-2" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+            <td>
+              <select id="rubric-story-2" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>Σεβασμός & ακρόαση αντίλογου</td>
+            <td>
+              <select id="rubric-truth-3" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+            <td>
+              <select id="rubric-story-3" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td>Πειστικότητα / επίδραση στο ακροατήριο</td>
+            <td>
+              <select id="rubric-truth-4" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+            <td>
+              <select id="rubric-story-4" oninput="calculateRoundScoresPoems()">
+                <option value="0"></option>
+                <option value="1">1 – Χρειάζεται βελτίωση</option>
+                <option value="2">2 – Επαρκές</option>
+                <option value="3">3 – Πολύ καλό</option>
+                <option value="4">4 – Άριστο</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rubric-progress">
+        <div id="round-progress-label" class="muted">
+          Δεν έχουν δοθεί ακόμη βαθμολογίες από τους/τις κριτές.
+        </div>
+        <div class="progress-bar">
+          <div id="round-progress-fill"></div>
+        </div>
+        <div id="round-results" class="muted"></div>
+      </div>
+
+      <!-- Εκτύπωση rubric -->
+      <button class="small no-print" type="button" onclick="printRoundPoems()">
+        🖨️ Αποθήκευση / Εκτύπωση rubric σε PDF
+      </button>
+
+      <h3>Συλλογικό συμπέρασμα της τάξης</h3>
+      <textarea
+        id="class-summary"
+        placeholder="2–3 προτάσεις: τι μάθαμε για την αλήθεια στα παιδιά μέσα από τα δύο ποιήματα και το debate;"
+      ></textarea>
+
+      <h3>Σημειώσεις κριτών / παρατηρητών</h3>
+      <textarea
+        id="judges-notes"
+        placeholder="Ποιες στρατηγικές λειτούργησαν καλύτερα; Πώς επηρέασε η δραστηριότητα τη στάση μας απέναντι στην αλήθεια και τα “παραμύθια”;"
+      ></textarea>
+
+      <!-- Εκτύπωση τελικών αποτελεσμάτων -->
+      <button class="small no-print" type="button" onclick="printResultsPoems()">
+        🖨️ Αποθήκευση / Εκτύπωση αποτελεσμάτων σε PDF
+      </button>
+
+      <div class="btn-row no-print">
+        <button class="secondary" type="button" data-prev>⟵ Προηγούμενο</button>
+        <button class="secondary" type="button" onclick="goToStep(0)">⬅ Επιστροφή στην αρχή</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Ειδική σελίδα εκτύπωσης -->
+  <div id="print-summary"></div>
+
+  <footer>
+    ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+  </footer>
+
+  <script>
+    // --- Πλοήγηση βημάτων ---
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const stepIndicator = document.getElementById('stepIndicator');
+    let currentStep = 0;
+
+    function buildStepDots() {
+      stepIndicator.innerHTML = '';
+      steps.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'step-dot' + (idx === 0 ? ' active' : '');
+        stepIndicator.appendChild(dot);
+      });
+    }
+
+    function updateStepDots() {
+      const dots = stepIndicator.querySelectorAll('.step-dot');
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentStep);
+      });
+    }
+
+    function showStep(index) {
+      if (index < 0 || index >= steps.length) return;
+      steps.forEach((step, i) => {
+        step.classList.toggle('active', i === index);
+      });
+      currentStep = index;
+      updateStepDots();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStep(index) {
+      showStep(index);
+    }
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentStep < steps.length - 1) showStep(currentStep + 1);
+      });
+    });
+
+    document.querySelectorAll('[data-prev]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (currentStep > 0) showStep(currentStep - 1);
+      });
+    });
+
+    buildStepDots();
+
+    // --- Δυναμικά επιχειρήματα ---
+    function addArgumentCardPoem(side) {
+      const containerId = side === 'truth' ? 'truth-arguments' : 'story-arguments';
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const index = container.querySelectorAll('.arg-card').length + 1;
+
+      const card = document.createElement('div');
+      card.className = 'arg-card';
+
+      const title = document.createElement('div');
+      title.className = 'arg-card-title';
+      title.textContent = 'Επιχείρημα ' + index;
+      card.appendChild(title);
+
+      const t1 = document.createElement('textarea');
+      t1.placeholder = 'Σύντομη διατύπωση επιχειρήματος.';
+      card.appendChild(t1);
+
+      const t2 = document.createElement('textarea');
+      t2.placeholder = 'Στήριξη από τα ποιήματα (στίχοι, παραφράση).';
+      card.appendChild(t2);
+
+      const t3 = document.createElement('textarea');
+      t3.placeholder = 'Σύνδεση με τη σημερινή ζωή / εμπειρία.';
+      card.appendChild(t3);
+
+      container.appendChild(card);
+    }
+
+    // αρχικές κάρτες
+    addArgumentCardPoem('truth');
+    addArgumentCardPoem('story');
+
+    function collectArgumentsForPrintPoems(side) {
+      const containerId = side === 'truth' ? 'truth-arguments' : 'story-arguments';
+      const container = document.getElementById(containerId);
+      if (!container) return [];
+
+      const cards = container.querySelectorAll('.arg-card');
+      const items = [];
+
+      cards.forEach(card => {
+        const fields = card.querySelectorAll('textarea');
+        if (!fields.length) return;
+
+        const text = (fields[0].value || '').trim();
+        const support = (fields[1].value || '').trim();
+        const modern = (fields[2].value || '').trim();
+
+        const parts = [];
+        if (text) parts.push(text);
+        if (support) parts.push('Τεκμηρίωση: ' + support);
+        if (modern) parts.push('Σύνδεση με σήμερα: ' + modern);
+
+        if (parts.length) {
+          items.push(parts.join(' — '));
+        }
+      });
+
+      return items;
+    }
+
+    // Εκτύπωση επιχειρημάτων
+    function printArgumentsPoems() {
+      const container = document.getElementById('print-summary');
+      let html = '';
+
+      html += '<h1>Στο παιδί μου &amp; Ο Μικρός Καπνοδοχοκαθαριστής – Τράπεζα Επιχειρημάτων</h1>';
+      html += '<p>Σύγκριση δύο στάσεων απέναντι στην αλήθεια προς τα παιδιά.</p>';
+
+      const truthItems = collectArgumentsForPrintPoems('truth');
+      const storyItems = collectArgumentsForPrintPoems('story');
+
+      if (!truthItems.length && !storyItems.length) {
+        html += '<p>Δεν έχουν καταγραφεί επιχειρήματα.</p>';
+      } else {
+        if (truthItems.length) {
+          html += '<h2>Πλευρά Α – Αλήθεια χωρίς παραμύθια</h2><ul>';
+          truthItems.forEach(item => {
+            html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+          });
+          html += '</ul>';
+        }
+        if (storyItems.length) {
+          html += '<h2>Πλευρά Β – Προστατευτικές ιστορίες / παραμύθια</h2><ul>';
+          storyItems.forEach(item => {
+            html += '<li>' + item.replace(/\n/g, '<br>') + '</li>';
+          });
+          html += '</ul>';
+        }
+      }
+
+      container.innerHTML = html;
+      window.print();
+    }
+
+    // Rubric helpers
+    function gatherRoundStatsPoems() {
+      const criteria = [
+        'Σαφήνεια και οργάνωση λόγου',
+        'Χρήση των δύο ποιημάτων ως τεκμηρίωση',
+        'Σεβασμός και ακρόαση αντίλογου',
+        'Πειστικότητα / επίδραση στο ακροατήριο'
+      ];
+
+      let truthTotal = 0;
+      let storyTotal = 0;
+      let used = false;
+      const rows = [];
+
+      criteria.forEach((label, index) => {
+        const i = index + 1;
+        const truthVal = parseInt(document.getElementById('rubric-truth-' + i).value) || 0;
+        const storyVal = parseInt(document.getElementById('rubric-story-' + i).value) || 0;
+
+        if (truthVal || storyVal) {
+          used = true;
+          truthTotal += truthVal;
+          storyTotal += storyVal;
+          rows.push({ label, truthVal, storyVal });
+        }
+      });
+
+      const maxPerSide = criteria.length * 4;
+
+      return { used, truthTotal, storyTotal, maxPerSide, rows };
+    }
+
+    function calculateRoundScoresPoems() {
+      const { used, truthTotal, storyTotal, maxPerSide } = gatherRoundStatsPoems();
+
+      const labelEl = document.getElementById('round-progress-label');
+      const resultsEl = document.getElementById('round-results');
+      const fillEl = document.getElementById('round-progress-fill');
+
+      if (!used) {
+        labelEl.textContent = 'Δεν έχουν δοθεί ακόμη βαθμολογίες από τους/τις κριτές.';
+        resultsEl.textContent = '';
+        if (fillEl) fillEl.style.width = '0%';
+        return;
+      }
+
+      const truthPct = Math.round((truthTotal / maxPerSide) * 100);
+      const storyPct = Math.round((storyTotal / maxPerSide) * 100);
+
+      let winnerText = 'Ισοπαλία ανάμεσα στις δύο πλευρές.';
+      if (truthTotal > storyTotal) {
+        winnerText = 'Προβάδισμα για την Πλευρά Α – Αλήθεια χωρίς παραμύθια.';
+      } else if (storyTotal > truthTotal) {
+        winnerText = 'Προβάδισμα για την Πλευρά Β – Προστατευτικές ιστορίες / παραμύθια.';
+      }
+
+      labelEl.textContent = winnerText;
+
+      resultsEl.innerHTML =
+        'Συνολική βαθμολογία Πλευράς Α (Αλήθεια): <strong>' +
+        truthTotal +
+        '</strong> / ' +
+        maxPerSide +
+        ' (' +
+        truthPct +
+        '%) – ' +
+        'Πλευράς Β (Ιστορίες): <strong>' +
+        storyTotal +
+        '</strong> / ' +
+        maxPerSide +
+        ' (' +
+        storyPct +
+        '%).';
+
+      if (fillEl) {
+        const pct =
+          truthTotal + storyTotal === 0
+            ? 0
+            : Math.round((truthTotal / (truthTotal + storyTotal)) * 100);
+        fillEl.style.width = pct + '%';
+      }
+    }
+
+    // Εκτύπωση μόνο rubric
+    function printRoundPoems() {
+      const container = document.getElementById('print-summary');
+      const stats = gatherRoundStatsPoems();
+
+      let html = '';
+      html += '<h1>Στο παιδί μου – Αξιολόγηση γύρου debate</h1>';
+
+      if (!stats.used) {
+        html += '<p>Δεν έχουν καταγραφεί ακόμη βαθμολογίες στη rubric.</p>';
+      } else {
+        html += '<p>Συνοπτική εικόνα της βαθμολόγησης από τους/τις κριτές.</p>';
+
+        const truthPct = Math.round((stats.truthTotal / stats.maxPerSide) * 100);
+        const storyPct = Math.round((stats.storyTotal / stats.maxPerSide) * 100);
+
+        html +=
+          '<h2>Συνολικές βαθμολογίες</h2>' +
+          '<p>' +
+          'Πλευρά Α – Αλήθεια χωρίς παραμύθια: <strong>' +
+          stats.truthTotal +
+          '</strong> / ' +
+          stats.maxPerSide +
+          ' (' +
+          truthPct +
+          '%).<br>' +
+          'Πλευρά Β – Προστατευτικές ιστορίες / παραμύθια: <strong>' +
+          stats.storyTotal +
+          '</strong> / ' +
+          stats.maxPerSide +
+          ' (' +
+          storyPct +
+          '%).' +
+          '</p>';
+
+        html += '<h2>Ανά κριτήριο</h2><ul>';
+        stats.rows.forEach(row => {
+          html +=
+            '<li><strong>' +
+            row.label +
+            ':</strong> Αλήθεια ' +
+            row.truthVal +
+            ' – Ιστορίες ' +
+            row.storyVal +
+            '</li>';
+        });
+        html += '</ul>';
+      }
+
+      container.innerHTML = html;
+      window.print();
+    }
+
+    // Εκτύπωση συνολικών αποτελεσμάτων
+    function printResultsPoems() {
+      const container = document.getElementById('print-summary');
+      const stats = gatherRoundStatsPoems();
+
+      const classSummary = (document.getElementById('class-summary')?.value || '').trim();
+      const judgesNotes = (document.getElementById('judges-notes')?.value || '').trim();
+
+      let html = '';
+      html += '<h1>Στο παιδί μου &amp; Ο Μικρός Καπνοδοχοκαθαριστής – Τελικό αποτύπωμα</h1>';
+
+      html += '<h2>1. Συνολική εικόνα rubric debate</h2>';
+      if (!stats.used) {
+        html += '<p>Δεν έχουν συμπληρωθεί ακόμη οι βαθμολογίες των κριτών.</p>';
+      } else {
+        const truthPct = Math.round((stats.truthTotal / stats.maxPerSide) * 100);
+        const storyPct = Math.round((stats.storyTotal / stats.maxPerSide) * 100);
+
+        html +=
+          '<p>' +
+          'Πλευρά Α – Αλήθεια χωρίς παραμύθια: <strong>' +
+          stats.truthTotal +
+          '</strong> / ' +
+          stats.maxPerSide +
+          ' (' +
+          truthPct +
+          '%).<br>' +
+          'Πλευρά Β – Προστατευτικές ιστορίες / παραμύθια: <strong>' +
+          stats.storyTotal +
+          '</strong> / ' +
+          stats.maxPerSide +
+          ' (' +
+          storyPct +
+          '%).' +
+          '</p>';
+      }
+
+      html += '<h2>2. Συλλογικό συμπέρασμα της τάξης</h2>';
+      if (classSummary) {
+        html += '<p>' + classSummary.replace(/\n/g, '<br>') + '</p>';
+      } else {
+        html += '<p>Δεν έχει συμπληρωθεί ακόμη το συλλογικό συμπέρασμα.</p>';
+      }
+
+      html += '<h2>3. Σημειώσεις κριτών / παρατηρητών</h2>';
+      if (judgesNotes) {
+        html += '<p>' + judgesNotes.replace(/\n/g, '<br>') + '</p>';
+      } else {
+        html += '<p>Δεν έχουν καταγραφεί ακόμη λεπτομερείς σημειώσεις.</p>';
+      }
+
+      container.innerHTML = html;
+      window.print();
+    }
+  </script>
+</body>
+</html>
